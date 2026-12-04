@@ -1,0 +1,61 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Life — a personal assistant</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Life is a private, single-household assistant that reads the owner's own email to keep their calendar, to-dos and expense records up to date." />
+  <link rel="icon" type="image/svg+xml" href="/life/logo.svg">
+  <link rel="apple-touch-icon" href="/life/logo.png">
+  <style>
+    :root { color-scheme: light dark; --bg: #fff; --text: #1d1d1f; --dim: #6e6e73; --border: #e5e5ea; --accent: #1f7a52; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #000; --text: #f5f5f7; --dim: #98989d; --border: #2c2c2e; --accent: #4cc38a; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.55;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    .wrap { max-width: 680px; margin: 0 auto; padding: 56px 24px 40px; }
+    .logo { width: 64px; height: 64px; border-radius: 14px; display: block; margin-bottom: 20px; }
+    h1 { font-size: 36px; letter-spacing: -0.8px; margin: 0 0 6px; }
+    .tag { color: var(--dim); font-size: 18px; margin: 0 0 40px; }
+    h2 { font-size: 20px; margin: 36px 0 10px; }
+    p, li { font-size: 16px; }
+    li { margin-bottom: 8px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--dim); display: flex; gap: 18px; flex-wrap: wrap; }
+    footer a { color: var(--dim); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a href="/life/"><img class="logo" src="/life/logo.png" alt="Life logo" width="64" height="64"></a>
+
+    <h1>Life</h1>
+    <p class="tag">A private assistant for one household.</p>
+
+    <p>Life is a set of personal automation scripts that runs on its owner's own Mac. It is not a public product: there is no sign-up, and it is used only by the developer and the developer's household, each with their own Google account.</p>
+
+    <h2>What it does</h2>
+    <ul>
+      <li><strong>Expense tracking.</strong> Finds transaction alerts from banks and card issuers in the user's mailbox and records them in the user's personal finance app.</li>
+      <li><strong>Calendar and to-dos.</strong> Turns invitations, appointments, reservations and shipping notices into calendar events and to-do items.</li>
+    </ul>
+
+    <h2>How it uses Google data</h2>
+    <p>With the user's permission, Life reads Gmail with read-only access (<code>gmail.readonly</code>). It never sends, changes or deletes email. See the <a href="/life/privacy.html">Privacy Policy</a> for exactly what is read, where it goes, and how to revoke access.</p>
+
+    <h2>Contact</h2>
+    <p>Hao Liu, <a href="mailto:liuhao1990@gmail.com?subject=Life">liuhao1990@gmail.com</a></p>
+
+    <footer>
+      <a href="/life/">Life</a>
+      <a href="/life/privacy.html">Privacy Policy</a>
+      <a href="/life/terms.html">Terms of Service</a>
+      <a href="mailto:liuhao1990@gmail.com?subject=Life">Contact</a>
+    </footer>
+  </div>
+</body>
+</html>
