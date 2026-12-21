@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} | Leastimator</title>
+  <meta name="description" content="{{ page.description | escape }}">
+  <link rel="canonical" href="https://liuhao.im{{ page.url }}">
+  <link rel="icon" href="/images/leastimator/logo.webp">
+  <link rel="stylesheet" href="../calculator.css">
+  <script type="module" src="../calculator.js"></script>
+</head>
+<body data-page="{{ page.mode }}">
+  <nav>
+    <a class="brand" href="../"><img width="28" height="28" src="/images/leastimator/logo.webp" alt="">Leastimator</a>
+    <a data-placement="nav" href="https://apps.apple.com/us/app/leastimator/id1228501014">Get the app ↗</a>
+  </nav>
+  <main>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="intro">{{ page.description | escape }}</p>
+    <noscript>Enable JavaScript to use this calculator. Calculations run in your browser.</noscript>
+    <div class="workspace">
+      <form autocomplete="off" method="dialog">
+        <header>
+          <h2>Your lease</h2>
+          <fieldset>
+            <legend>Distance unit</legend>
+            <label><input type="radio" name="unit" value="mi" checked><span>mi</span></label>
+            <label><input type="radio" name="unit" value="km"><span>km</span></label>
+          </fieldset>
+        </header>
+        <div class="fields">
+          <label>Lease start<input name="start" type="date" required min="1900-01-01"></label>
+          <label>Term (months)<input name="months" type="number" min="1" max="240" inputmode="numeric" required placeholder="36"></label>
+          <label class="wide">Total allowance (<span data-unit>mi</span>)<input name="allowance" type="number" min="1" max="9999999" inputmode="numeric" required placeholder="36000" aria-describedby="terms"></label>
+          <small id="terms" class="wide">Use the full lease amount. For example, 12,000 per year × 3 years = 36,000.</small>
+          <label>Start odometer<input name="initial" type="number" min="0" max="9999999" inputmode="numeric" required placeholder="100"></label>
+          <label>Odometer today<input name="current" type="number" min="0" max="9999999" inputmode="numeric" required placeholder="14500"></label>
+          <label {% unless page.mode == 'trip' %}class="wide"{% endunless %}>Fee ($/<span data-unit>mi</span>)<input name="rate" type="number" min="0" max="100" step="0.001" inputmode="decimal" required placeholder="0.25"></label>
+          {% if page.mode == 'trip' %}
+          <label>Round trip (<span data-unit>mi</span>)<input name="trip" type="number" min="1" max="9999999" inputmode="numeric" required placeholder="600"></label>
+          <small class="wide">Enter only the extra distance beyond your usual driving.</small>
+          {% endif %}
+        </div>
+        <p id="error" role="alert"></p>
+        <button type="submit">{% if page.mode == 'trip' %}Check trip cost{% else %}Calculate mileage{% endif %}</button>
+        <small>No sign-up. Your numbers stay in this browser.</small>
+      </form>
+      <section id="summary" tabindex="-1" aria-labelledby="resultTitle">
+        <h2 id="resultTitle">Example estimate</h2>
+        <div aria-live="polite">
+          <p id="headline"></p>
+          <p id="detail"></p>
+          <dl></dl>
+          <p id="explanation"></p>
+        </div>
+        <a data-placement="result" href="https://apps.apple.com/us/app/leastimator/id1228501014">Track your lease on iPhone ↗</a>
+      </section>
+    </div>
+    <section class="guide">
+      {% if page.mode == 'trip' %}
+      <h2>How much could a trip add?</h2>
+      <p>If you expect to finish 400 miles under your allowance, an extra 600-mile round trip puts only 200 miles over the limit. At $0.25 per mile, that adds $50 to your estimate. We subtract the projected charge without the trip from the projected charge with it.</p>
+      <a href="../lease-mileage-calculator/">Check your everyday lease mileage →</a>
+      {% else %}
+      <h2>How much can I drive each day?</h2>
+      <p>Subtract your starting odometer from today’s reading. Take that distance off your full allowance, divide the balance by the calendar days until return, then round down. For example, 8,400 miles over 300 days gives you 28 miles per day.</p>
+      <a href="../road-trip-calculator/">See how a road trip changes your budget →</a>
+      {% endif %}
+      <details>
+        <summary>How are these estimates calculated?</summary>
+        <p>Today’s pace compares actual distance with your prorated allowance. We project your current daily average through the end of the lease, counting the first day and today and using 365.25 days per year. A short driving history can skew this estimate.</p>
+        <p>We multiply projected excess distance by your contract rate in US dollars. Use one unit for all distances and the rate. Switching units changes the labels only. Your agreement determines the final charge.</p>
+      </details>
+    </section>
+  </main>
+  <footer><a href="../">Leastimator for iPhone</a><a href="../pp">Privacy</a></footer>
+</body>
+</html>

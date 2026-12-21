@@ -7,7 +7,7 @@ layout: null
   <meta charset="UTF-8" />
   <title>Leastimator — Lease Mileage Tracker for iPhone</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Know exactly where you stand on your lease mileage today, not just at turn-in. Real-time over/under tracking, Tesla auto-sync, and a home screen widget. Free to try." />
+  <meta name="description" content="Know exactly where you stand on your lease mileage today, not just at turn-in. Real-time over/under tracking, Tesla auto-sync, and a home screen widget. Free mileage and road trip calculators." />
   <meta property="og:title" content="Leastimator — Lease Mileage Tracker" />
   <meta property="og:description" content="Know exactly where you stand on your lease mileage today, not just at turn-in." />
   <meta property="og:type" content="website" />
@@ -15,6 +15,8 @@ layout: null
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-icon-180x180.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
 
+  <link rel="canonical" href="https://liuhao.im/leastimator/">
+  <script type="module" src="web-events.js"></script>
   <style>
     :root {
       --bg: #0b0b0f;
@@ -137,59 +139,12 @@ layout: null
       box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6);
     }
 
-    /* Before/after screenshot pair */
-    .shot-pair {
-      display: flex;
-      justify-content: center;
-      gap: 28px;
-      margin: 0 0 90px;
-      flex-wrap: wrap;
-    }
-    .shot-pair figure {
-      margin: 0;
-      max-width: 220px;
-      text-align: center;
-    }
-    .shot-pair img {
-      width: 100%;
-      display: block;
-      border-radius: 24px;
-      border: 1px solid var(--border);
-      box-shadow: 0 20px 40px -16px rgba(0,0,0,0.5);
-      margin-bottom: 12px;
-    }
-    .shot-pair figcaption {
-      font-size: 13px;
-      color: var(--text-dim);
-    }
+    .calc-link { display: inline-block; color: var(--accent); text-decoration: none; font-weight: 600; margin-top: 22px; }
+    .calc-link:hover, .tools a:hover strong { text-decoration: underline; }
+    .tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px),1fr)); gap: 18px; margin-bottom: 80px; }
+    .tools a { border-radius: 22px; background: linear-gradient(135deg,#153c2d,#0f231e); padding: 30px; line-height: 1.55; text-decoration: none; color: #c4dacf; }
+    .tools strong { display: block; margin-bottom: 8px; color: #66e9a5; font-size: 20px; }
 
-    /* Cost comparison */
-    .cost-band {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 36px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-bottom: 80px;
-      text-align: center;
-    }
-    .cost-band .stat .amount {
-      font-size: 30px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-    .cost-band .stat.bad .amount { color: var(--danger); }
-    .cost-band .stat.good .amount { color: var(--accent); }
-    .cost-band .stat .cap {
-      font-size: 12px;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      color: var(--text-dim);
-    }
-
-    /* Features */
     .section-title {
       font-size: 28px;
       font-weight: 800;
@@ -338,19 +293,19 @@ layout: null
     @media (max-width: 780px) {
       .hero { grid-template-columns: 1fr; padding-top: 10px; gap: 40px; }
       h1 { font-size: 34px; }
-      .cost-band { grid-template-columns: 1fr; padding: 28px; }
+      .pricing { padding: 26px 18px; }
       .features { grid-template-columns: 1fr; }
       .pricing { padding: 32px 22px; }
       .plans { flex-direction: column; align-items: stretch; }
     }
   </style>
 </head>
-<body>
+<body data-page="home">
 
   <div class="wrap">
     <nav class="nav">
       <div class="brand">Leastimator</div>
-      <a class="cta" href="https://apps.apple.com/us/app/leastimator/id1228501014">Get the App</a>
+      <a class="cta" data-placement="nav" href="https://apps.apple.com/us/app/leastimator/id1228501014">Get the App</a>
     </nav>
   </div>
 
@@ -358,17 +313,18 @@ layout: null
     <section class="hero">
       <div>
         <div class="eyebrow">● On pace, right now</div>
-        <h1>Know your lease mileage <span>today</span> — not just at turn-in.</h1>
+        <h1>How far can you drive <span>today?</span></h1>
         <p class="lede">
-          Most mileage apps only tell you where you'll land in three years. Leastimator shows you exactly how many miles you're over or under, every time you check — plus automatic odometer sync for Tesla drivers.
+          Check your lease mileage against today’s target. See what you could owe at turn-in, then adjust your driving while there’s time.
         </p>
         <div class="store-links">
-          <a class="store-badge" href="https://apps.apple.com/us/app/leastimator/id1228501014">
+          <a class="store-badge" data-placement="hero" href="https://apps.apple.com/us/app/leastimator/id1228501014">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.08zM13.99 6.9C13.86 4.65 15.68 2.8 17.79 2.6c.29 2.31-1.68 4.3-3.8 4.3z"/></svg>
             <span class="badge-text"><span class="small">Download on the</span><span class="big">App Store</span></span>
           </a>
-          <span class="trial-note"><strong>7 days free</strong>, then from $2.99/mo</span>
+          <span class="trial-note"><strong>Free</strong> for iPhone</span>
         </div>
+        <a class="calc-link" href="lease-mileage-calculator/">Calculate your mileage online →</a>
       </div>
 
       <div class="hero-shot">
@@ -376,35 +332,14 @@ layout: null
       </div>
     </section>
 
-    <section class="cost-band">
-      <div class="stat bad">
-        <div class="amount">$0.25/mi</div>
-        <div class="cap">Typical overage fee</div>
-      </div>
-      <div class="stat bad">
-        <div class="amount">$500+</div>
-        <div class="cap">Cost of 2,000 miles over</div>
-      </div>
-      <div class="stat good">
-        <div class="amount">$29.99/yr</div>
-        <div class="cap">Leastimator Pro</div>
-      </div>
-    </section>
-
-    <section class="shot-pair">
-      <figure>
-        <img src="/images/leastimator/screenshot-ontrack.png" alt="Leastimator showing a car on pace, under the mileage limit" />
-        <figcaption>On pace — you'll know right away</figcaption>
-      </figure>
-      <figure>
-        <img src="/images/leastimator/screenshot-overpace.png" alt="Leastimator showing a car over pace, flagged in red" />
-        <figcaption>Over pace — flagged before it costs you</figcaption>
-      </figure>
+    <section class="tools" aria-label="Free calculators">
+      <a href="lease-mileage-calculator/"><strong>Lease mileage calculator →</strong>Check your daily budget, turn-in estimate and potential overage fees for free.</a>
+      <a href="road-trip-calculator/"><strong>Road trip calculator →</strong>See how an extra round trip changes your daily budget and your final bill.</a>
     </section>
 
     <section>
-      <h2 class="section-title">Built for the whole lease, not just the last month</h2>
-      <p class="section-lede">Everything you need to stay ahead of your mileage allowance, from day one to turn-in.</p>
+      <h2 class="section-title">From the first mile to turn-in</h2>
+      <p class="section-lede">Track one vehicle for free with full mileage history, reminders and iCloud sync.</p>
       <div class="features">
         <div class="feature">
           <div class="icon">📍</div>
@@ -414,11 +349,11 @@ layout: null
         <div class="feature">
           <div class="icon">📈</div>
           <h3>Turn-in projection</h3>
-          <p>Projects where you'll land based on how you actually drive, not a flat average that ignores real life.</p>
+          <p>Estimate your final odometer reading from the distance driven through your latest update.</p>
         </div>
         <div class="feature">
           <div class="icon">⚡️</div>
-          <h3>Tesla auto-sync</h3>
+          <h3>Tesla auto-sync · Pro</h3>
           <p>Connect via the Tesla Fleet API and your odometer stays current automatically — no manual entry.</p>
         </div>
         <div class="feature">
@@ -428,20 +363,20 @@ layout: null
         </div>
         <div class="feature">
           <div class="icon">🚗</div>
-          <h3>Multiple vehicles</h3>
+          <h3>Multiple vehicles · Pro</h3>
           <p>Track every lease you have in one place, each with its own terms and allowance.</p>
         </div>
         <div class="feature">
           <div class="icon">☁️</div>
           <h3>iCloud sync</h3>
-          <p>Your data follows you across every device, automatically backed up.</p>
+          <p>Keep your readings in sync across your devices with iCloud.</p>
         </div>
       </div>
     </section>
 
     <section class="pricing">
-      <h2 class="section-title">Simple pricing</h2>
-      <p class="section-lede">Try Pro free for 7 days. Cancel anytime, no questions asked.</p>
+      <h2 class="section-title">Leastimator Pro</h2>
+      <p class="section-lede">Sync your Tesla, track multiple vehicles, share read-only access with family and remove ads.</p>
       <div class="plans">
         <div class="plan">
           <div class="period">Monthly</div>
@@ -452,16 +387,22 @@ layout: null
           <div class="badge">Best Value</div>
           <div class="period">Yearly</div>
           <div class="price">$29.99<small>/yr</small></div>
-          <div class="per">Just $2.50/mo</div>
+          <div class="per">Billed annually</div>
+        </div>
+        <div class="plan">
+          <div class="period">Lifetime</div>
+          <div class="price">$49.99</div>
+          <div class="per">One-time purchase</div>
         </div>
       </div>
+      <p class="trial-note" style="margin:24px 0 0;line-height:1.6;">Eligible subscribers get 7 days free. Monthly and yearly plans renew automatically until canceled. US prices shown. Check the App Store for local pricing.</p>
     </section>
 
     <section class="final-cta">
       <h2>Stop guessing. Start tracking.</h2>
       <p>Free to download. Pro unlocks Tesla auto-sync, multiple vehicles, and more.</p>
       <div class="store-links" style="justify-content: center;">
-        <a class="store-badge" href="https://apps.apple.com/us/app/leastimator/id1228501014">
+        <a class="store-badge" data-placement="footer" href="https://apps.apple.com/us/app/leastimator/id1228501014">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.08zM13.99 6.9C13.86 4.65 15.68 2.8 17.79 2.6c.29 2.31-1.68 4.3-3.8 4.3z"/></svg>
           <span class="badge-text"><span class="small">Download on the</span><span class="big">App Store</span></span>
         </a>
@@ -472,7 +413,7 @@ layout: null
       <div>&copy; <span id="year"></span> Hao Liu</div>
       <div class="links">
         <a href="/leastimator/pp">Privacy Policy</a>
-        <a href="mailto:liuhao1990@gmail.com">Contact</a>
+        <a href="mailto:leastimator@liuhao.im">Contact</a>
       </div>
     </footer>
   </div>
