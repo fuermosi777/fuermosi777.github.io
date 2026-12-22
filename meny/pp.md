@@ -1,32 +1,46 @@
 ---
 layout: bootstrap
+title: Meny Privacy Policy
 ---
 
 <div class="col-lg-8 mx-auto p-4 py-md-5">
   <main>
-    <h1>Privacy Policy</h1>
-    <p class="fs-5 col-md-8">Thank you for using Meny! This policy outlines the types of data we collect and how we use it to improve our product and your experience.</p>
+    <h1>Meny Privacy Policy</h1>
+    <p class="text-muted">Last updated: December 21, 2026</p>
+    <p class="fs-5 col-md-10">Thank you for using Meny! Meny is a local-first macOS menu bar markdown editor. This policy explains what data we do — and do not — collect.</p>
 
-<p class="fs-5 col-md-8">Data Collection</p>
+    <h2 class="h4 mt-4">Your Notes Stay on Your Mac</h2>
+    <p class="col-md-10">
+      Your notes, scratchpad text, and local Markdown or plain-text files stay strictly on your Mac. Meny <strong>never</strong> collects, uploads, or transmits your note content, filenames, or local file paths.
+    </p>
 
-<p class="fs-5 col-md-8">
-We only collect anonymous usage data for analytical purposes, which includes information on how you use Meny such as the frequency of use and the features you use most often. We do not collect any personally identifiable information such as your name or email address.
-</p>
+    <h2 class="h4 mt-4">Anonymous Usage Analytics</h2>
+    <p class="col-md-10">
+      To understand how Meny is used and prioritize improvements, the app uses <a href="https://posthog.com/privacy">PostHog</a> to collect pseudonymous product interaction events, including:
+    </p>
+    <ul class="col-md-10">
+      <li>App launches, menu bar popover opens, and session duration buckets</li>
+      <li>High-level feature usage such as scratchpad vs. local file mode, generic file type (e.g., <code>.md</code> or <code>.txt</code>), and preference changes (e.g., sticky window or launch at login)</li>
+      <li>Basic technical metadata such as app version, macOS version, and a randomly generated anonymous device/installation identifier</li>
+      <li>App Store review prompt triggers and, if optional Pro features are offered, purchase flow events (payments are processed directly by Apple; we never receive payment card details)</li>
+    </ul>
+    <p class="col-md-10">
+      Earlier versions of Meny used Mixpanel for basic launch analytics. We do not collect your name, email address, or other personally identifiable information, and we do not use session recording.
+    </p>
 
-<p class="fs-5 col-md-8">Data Usage</p>
+    <h2 class="h4 mt-4">No Tracking or Third-Party Advertising</h2>
+    <p class="col-md-10">
+      Meny contains no ads, does not track you across apps or websites owned by other companies, and never sells or shares analytics data for commercial or marketing purposes.
+    </p>
 
-<p class="fs-5 col-md-8">The data we collect is used to improve the functionality and performance of Meny and to better understand how our users interact with our app. We use third-party analytics services to collect this data, which are governed by their own privacy policies.</p>
+    <h2 class="h4 mt-4">Data Security</h2>
+    <p class="col-md-10">
+      All analytics requests are transmitted over HTTPS using industry-standard encryption.
+    </p>
 
-<p class="fs-5 col-md-8">Data Sharing</p>
-
-<p class="fs-5 col-md-8">We do not share any of the data we collect with third-party services for commercial or marketing purposes.</p>
-
-<p class="fs-5 col-md-8">Data Security</p>
-
-<p class="fs-5 col-md-8">We take data security very seriously and use industry-standard encryption and security practices to protect any data we collect.</p>
-
-<p class="fs-5 col-md-8">Contact Us</p>
-
-<p class="fs-5 col-md-8">If you have any questions or concerns about our privacy policy or the data we collect, please contact us <a href="https://github.com/fuermosi777/meny-feedback">here</a>.</p>
+    <h2 class="h4 mt-4">Contact Us</h2>
+    <p class="col-md-10">
+      If you have any questions or data requests regarding this policy, please open an issue on <a href="https://github.com/fuermosi777/meny-feedback/issues">GitHub</a>.
+    </p>
   </main>
 </div>
