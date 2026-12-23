@@ -1,70 +1,318 @@
 ---
 layout: null
+# Turn on once the version with Pro (1.3) is live on the App Store.
+pro_live: false
+store: https://apps.apple.com/app/id6824162318
+faq:
+  - q: How is cost per wear calculated?
+    a: Price divided by the number of wears. If you mark an item as sold, the resale price comes off its price first.
+  - q: What's the difference between Retire and Sold?
+    a: Retire archives an item you're done with. Sold also records what you got for it, which lowers its net cost.
+  - q: How does the wishlist hold work?
+    a: Add something you want to buy and pick a 7, 14 or 30 day hold. When it ends you decide, Bought it or Decline. Declined items count toward the money you saved by waiting.
+  - q: Does my data sync between devices?
+    a: Yes, through your own iCloud account. Sign in to iCloud on each device and turn iCloud on for Stuffy.
+  - q: How do I get my data out?
+    a: In the app, go to Settings, then Library, then Export CSV.
+  - q: I'm not getting the daily reminder.
+    a: Turn it on in Settings under Reminders, and make sure notifications are allowed for Stuffy in the iOS Settings app. It only fires on days when a Now slot is still empty.
 ---
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Stuffy — Support</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Support for Stuffy, an iPhone app that tracks what your belongings really cost per use." />
-  <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-icon-180x180.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png">
-  <style>
-    :root { color-scheme: light dark; --bg: #fff; --text: #1d1d1f; --dim: #6e6e73; --border: #e5e5ea; --accent: #0a84ff; }
-    @media (prefers-color-scheme: dark) { :root { --bg: #000; --text: #f5f5f7; --dim: #98989d; --border: #2c2c2e; --accent: #4da3ff; } }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.55;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
-    .wrap { max-width: 680px; margin: 0 auto; padding: 56px 24px 40px; }
-    h1 { font-size: 36px; letter-spacing: -0.8px; margin: 0 0 6px; }
-    .tag { color: var(--dim); font-size: 18px; margin: 0 0 40px; }
-    h2 { font-size: 20px; margin: 36px 0 10px; }
-    p, li { font-size: 16px; }
-    li { margin-bottom: 8px; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    dt { font-weight: 600; margin-top: 18px; }
-    dd { margin: 4px 0 0; color: var(--dim); }
-    footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--dim); display: flex; gap: 18px; flex-wrap: wrap; }
-    footer a { color: var(--dim); }
-  </style>
+<meta charset="utf-8">
+<title>Stuffy: cost per wear tracker and no-buy wishlist for iPhone</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="See what the things you own cost each time you use them, and wait before you buy more. A private cost per wear tracker for iPhone.">
+<meta name="apple-itunes-app" content="app-id=6824162318">
+<meta property="og:title" content="Stuffy: buy less, use more">
+<meta property="og:description" content="See what the things you own cost each time you use them, and wait before you buy more.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://liuhao.im/stuffy/">
+<meta property="og:image" content="https://liuhao.im/images/stuffy/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://liuhao.im/stuffy/">
+<link rel="icon" type="image/png" href="/images/stuffy/icon.png">
+<link rel="apple-touch-icon" href="/images/stuffy/icon.png">
+<script type="module" src="/stuffy/web-events.js"></script>
+<style>
+  /* Colours are the app's own (Shared/Theme.swift). */
+  :root {
+    color-scheme: light dark;
+    --bg: #FBFAF7; --panel: #F1EFEA; --card: #FFFFFF; --ink: #1C1B19; --ink2: #55524C; --quiet: #706D66;
+    --line: #E4E1DA; --accent: #56704F; --on-accent: #FFFFFF; --sage: #E9EFE6; --sage-ink: #3F5A3D; --amber: #F8EFE0; --amber-ink: #7A531A;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1A1917; --panel: #211F1D; --card: #262523; --ink: #F2F0EB; --ink2: #C9C5BC; --quiet: #A19E96;
+      --line: #35332F; --accent: #A9C7A3; --on-accent: #1A2419; --sage: #243023; --sage-ink: #A9C7A3; --amber: #3A2F1C; --amber-ink: #E3BE80;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  a { color: var(--accent); }
+  h1, h2, h3 { margin: 0; text-wrap: balance; font-weight: 700; }
+  h1 { font-size: clamp(38px, 5.4vw, 62px); line-height: 1.04; letter-spacing: -.03em; }
+  h2 { font-size: clamp(27px, 3.2vw, 38px); line-height: 1.12; letter-spacing: -.022em; }
+  p { margin: 0; text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+  button { font: inherit; color: inherit; cursor: pointer; border: 0; }
+  svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; display: block; }
+
+  header.wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 20px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; color: inherit; text-decoration: none; }
+  .brand img { width: 36px; height: 36px; border-radius: 9px; }
+  header nav { display: flex; gap: 22px; font-size: 15px; }
+  header nav a { color: var(--ink2); text-decoration: none; padding: 8px 0; }
+  header nav a:hover { color: var(--ink); text-decoration: underline; }
+
+  .hero { display: grid; grid-template-columns: 1.08fr .92fr; gap: 64px; align-items: center; padding-block: 48px 104px; }
+  .hero p.lede { font-size: 19px; color: var(--ink2); margin: 22px 0 30px; max-width: 33em; }
+  .store { display: inline-flex; align-items: center; gap: 11px; min-height: 54px; padding: 8px 22px 8px 18px; border-radius: 15px; background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 600; font-size: 18px; }
+  .store:hover { opacity: .88; }
+  .store svg { width: 23px; height: 23px; fill: currentColor; }
+  .needs { font-size: 15px; color: var(--quiet); margin-top: 14px; }
+
+  /* The working example */
+  .demo { background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 26px; }
+  .demo .top { display: flex; align-items: center; gap: 14px; }
+  .thing { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 15px; background: var(--panel); font-size: 28px; color: var(--ink2); flex: none; }
+  .demo .top b { display: block; font-size: 17px; line-height: 1.3; }
+  .demo .top div span { font-size: 15px; color: var(--quiet); }
+  .cost { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; margin-top: 22px; }
+  .cost output { font-size: 58px; line-height: 1.05; font-weight: 700; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+  .cost small { font-size: 17px; font-weight: 500; color: var(--quiet); letter-spacing: 0; }
+  .tone { font-size: 14px; font-weight: 600; padding: 4px 12px; border-radius: 99px; background: var(--tb); color: var(--tf); }
+  .demo svg.curve { display: block; width: 100%; height: 118px; margin: 14px 0 18px; overflow: visible; }
+  .curve path { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .curve .rest { stroke: var(--line); }
+  .curve circle { fill: var(--accent); stroke: var(--card); stroke-width: 3; }
+  .buttons { display: flex; gap: 10px; }
+  .btn { flex: 1; min-height: 48px; padding: 0 14px; border-radius: 99px; font-size: 16px; font-weight: 600; background: var(--panel); touch-action: manipulation; }
+  .btn.main { background: var(--accent); color: var(--on-accent); }
+  .btn:hover { filter: brightness(.96); }
+  .btn:active { transform: scale(.98); }
+
+  .band { background: var(--panel); }
+  .today { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; padding-block: 84px; }
+  .text p { color: var(--ink2); margin-top: 16px; max-width: 34em; }
+  .slots { display: flex; justify-content: space-between; gap: 10px; list-style: none; margin: 0; padding: 0; }
+  .slots li { flex: 1; min-width: 0; text-align: center; font-size: 14px; color: var(--ink2); }
+  .slots button { position: relative; display: grid; place-items: center; width: 100%; max-width: 92px; aspect-ratio: 1; margin: 0 auto 10px; border-radius: 50%; background: var(--card); border: 2px dashed var(--line); font-size: 34px; color: var(--quiet); }
+  .slots button[aria-pressed=true] { border: 2px solid var(--accent); color: var(--ink); }
+  .slots button[aria-pressed=true]::after { content: "✓"; position: absolute; right: 0; bottom: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 700 14px/26px -apple-system, sans-serif; }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; padding-block: 96px; }
+  .pair .show { margin-top: 30px; }
+  .wish { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; }
+  .ring { width: 54px; height: 54px; }
+  .ring circle { fill: none; stroke: var(--panel); stroke-width: 5; }
+  .ring .p { stroke: var(--accent); stroke-linecap: round; transform: rotate(-90deg); transform-origin: center; }
+  .ring text { font: 700 17px -apple-system, sans-serif; fill: var(--ink); text-anchor: middle; }
+  .name b { display: block; line-height: 1.3; }
+  .name span { font-size: 15px; color: var(--quiet); }
+  .text .note { font-size: 15px; line-height: 1.45; padding: 12px 15px; border-radius: 14px; background: var(--amber); color: var(--amber-ink); margin: 16px 0; }
+  .text .note.good { background: var(--sage); color: var(--sage-ink); }
+  .idle { list-style: none; margin: 0; padding: 0; }
+  .idle li { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 13px 0; border-top: 1px solid var(--line); }
+  .idle li:first-child { border-top: 0; padding-top: 0; }
+  .idle em { font-style: normal; font-size: 15px; font-weight: 600; color: var(--amber-ink); white-space: nowrap; }
+
+  .private { text-align: center; padding-block: 88px; }
+  .private p { max-width: 38em; margin: 18px auto 0; color: var(--ink2); font-size: 18px; }
+
+  .pro { padding-block: 88px; }
+  .pro table { width: 100%; border-collapse: collapse; margin-top: 30px; }
+  .pro th, .pro td { text-align: left; padding: 14px 12px 14px 0; border-top: 1px solid var(--line); vertical-align: top; }
+  .pro thead > tr > * { border-top: 0; font-size: 18px; }
+  .pro tbody th { font-weight: 500; color: var(--ink2); }
+  .pro .fine { font-size: 15px; color: var(--quiet); margin-top: 20px; }
+
+  .support { display: grid; grid-template-columns: .7fr 1.3fr; gap: 56px; padding-block: 88px 96px; }
+  details { border-top: 1px solid var(--line); }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; padding: 17px 0; font-weight: 600; }
+  details p { color: var(--ink2); padding: 0 0 20px; max-width: 38em; }
+  footer { border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-block: 26px 40px; font-size: 15px; color: var(--quiet); }
+  footer a { color: inherit; }
+
+  @media (max-width: 860px) {
+    .hero, .today, .pair, .support { grid-template-columns: minmax(0, 1fr); }
+    .hero { gap: 44px; padding-block: 28px 72px; }
+    .today { gap: 36px; padding-block: 64px; }
+    .pair { gap: 72px; padding-block: 72px; }
+    .support { gap: 28px; padding-block: 64px; }
+    .private, .pro { padding-block: 64px; }
+  }
+  @media (max-width: 420px) {
+    header nav { gap: 16px; }
+    .demo { padding: 20px; }
+    .cost output { font-size: 48px; }
+    .btn { font-size: 15px; padding: 0 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
 </head>
-<body>
-  <div class="wrap">
-    <h1>Stuffy</h1>
-    <p class="tag">Know what your stuff really costs, one wear at a time.</p>
+<body data-page="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="boot" viewBox="0 0 24 24"><path d="M7 3h7v8c0 1.6 1 2.4 2.6 2.9 2.6.8 4.4 1.7 4.4 4.1H7zM7 18v3h14v-3M11 7h3M11 10h3M7 3c.4 5-.6 9 0 15"/></symbol>
+  <symbol id="watch" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M9 6.8 9.6 2h4.8l.6 4.8M9 17.2l.6 4.8h4.8l.6-4.8M12 9.2V12l2 1.4"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4zM8.5 11V6.5a3.5 3.5 0 0 1 7 0V11"/></symbol>
+  <symbol id="jacket" viewBox="0 0 24 24"><path d="M9 3 4 6 2.5 17H6v4h12v-4h3.5L20 6l-5-3-3 3zM12 6v15M6 17l.7-7M18 17l-.7-7"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><path d="M3 7.5h4L8.5 5h7L17 7.5h4V19H3z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+  <symbol id="cup" viewBox="0 0 24 24"><path d="M5 8h12v8a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M9 2.5v2M13 2.5v2"/></symbol>
+  <symbol id="apple" viewBox="0 0 24 24"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.08zM13.99 6.9C13.86 4.65 15.68 2.8 17.79 2.6c.29 2.31-1.68 4.3-3.8 4.3z"/></symbol>
+</svg>
 
-    <h2>Get help</h2>
-    <p>Found a bug, have a question, or want a feature? Email <a href="mailto:liuhao1990@gmail.com?subject=Stuffy%20support">liuhao1990@gmail.com</a>. Include your iOS version and what you were doing, and I'll get back to you as soon as I can.</p>
+<header class="wrap">
+  <a class="brand" href="/stuffy/"><img src="/images/stuffy/icon.png" alt="" width="36" height="36">Stuffy</a>
+  <nav aria-label="Page">
+    {% if page.pro_live %}<a href="#pro">Pricing</a>{% endif %}
+    <a href="#support">Support</a>
+  </nav>
+</header>
 
-    <h2>FAQ</h2>
-    <dl>
-      <dt>How is cost per wear calculated?</dt>
-      <dd>Price divided by the number of wears. If you mark an item as sold, the resale price is subtracted from its price first.</dd>
+<main>
+  <section class="hero wrap">
+    <div>
+      <h1>What does it cost each time you wear it?</h1>
+      <p class="lede">Stuffy divides what you paid by how often you use it. The number drops every time you reach for something you already own, which makes the next thing a little easier to skip.</p>
+      <a class="store" data-placement="hero" href="{{ page.store }}"><svg aria-hidden="true"><use href="#apple"/></svg>Get it on the App Store</a>
+      <p class="needs">{% if page.pro_live %}Free for up to 15 items.{% else %}Free.{% endif %} For iPhone with iOS 27 or later.</p>
+    </div>
 
-      <dt>What's the difference between Retire and Sold?</dt>
-      <dd>Retire archives an item you're done with. Sold also records what you got for it, which lowers its net cost.</dd>
+    <div class="demo" role="group" aria-label="Try it: cost per wear of a pair of boots">
+      <div class="top">
+        <span class="thing"><svg class="i" aria-hidden="true"><use href="#boot"/></svg></span>
+        <div><b>Leather boots</b><span>$180 · <span id="wears">1 wear</span></span></div>
+      </div>
+      <div class="cost"><div><output id="cpw" aria-live="polite">$180</output> <small>/wear</small></div><span class="tone" id="tone">Pricey</span></div>
+      <svg class="curve" viewBox="0 0 400 118" preserveAspectRatio="none" aria-hidden="true"><path class="rest" id="rest"/><path id="done"/></svg>
+      <div class="buttons">
+        <button class="btn main" id="wear" type="button">Log a wear</button>
+        <button class="btn" id="month" type="button">Skip a month</button>
+      </div>
+    </div>
+  </section>
 
-      <dt>How does the wishlist hold work?</dt>
-      <dd>Add something you want to buy and pick a 7, 14 or 30 day hold. When the hold ends you decide: Bought it, or Decline. Declined items count toward the money you saved by waiting.</dd>
+  <section class="band">
+    <div class="wrap today">
+      <div class="text">
+        <h2>One tap when you put it on</h2>
+        <p>Give shoes, bags, watches or anything else a slot in Now, then tap what you're using today. Things you use every day can count themselves, and a widget shows today's picks on your Home or Lock Screen.</p>
+      </div>
+      <ul class="slots" aria-label="Example of today's slots">
+        <li><button type="button" aria-pressed="true" aria-label="Boots"><svg class="i"><use href="#boot"/></svg></button>Boots</li>
+        <li><button type="button" aria-pressed="true" aria-label="Watch"><svg class="i"><use href="#watch"/></svg></button>Watch</li>
+        <li><button type="button" aria-pressed="false" aria-label="Jacket"><svg class="i"><use href="#jacket"/></svg></button>Jacket</li>
+        <li><button type="button" aria-pressed="false" aria-label="Bag"><svg class="i"><use href="#bag"/></svg></button>Bag</li>
+      </ul>
+    </div>
+  </section>
 
-      <dt>Does my data sync between devices?</dt>
-      <dd>Yes, through your own iCloud account. Sign in to iCloud on each device and turn iCloud on for Stuffy. The developer can't see your data.</dd>
+  <section class="wrap pair">
+    <div class="text">
+      <h2>Want it? Give it two weeks</h2>
+      <p>Put it on the wishlist and Stuffy holds it for 7, 14 or 30 days. If you already own something like it, you'll hear about that too. Every time you decline, the money you kept adds up.</p>
+      <div class="show" id="wish" aria-live="polite">
+        <div class="wish">
+          <span class="thing"><svg class="i" aria-hidden="true"><use href="#jacket"/></svg></span>
+          <div class="name"><b>Another rain jacket</b><span>$240</span></div>
+          <svg class="ring" viewBox="0 0 54 54" role="img" aria-label="Hold complete"><circle cx="27" cy="27" r="23"/><circle class="p" cx="27" cy="27" r="23"/><text x="27" y="33">✓</text></svg>
+        </div>
+        <p class="note" id="note">You already own 3 jackets. One hasn't been out in 61 days.</p>
+        <div class="buttons">
+          <button class="btn" id="decline" type="button">Decline</button>
+          <button class="btn main" id="buy" type="button">Bought it</button>
+        </div>
+      </div>
+    </div>
+    <div class="text">
+      <h2>Notice what you stopped using</h2>
+      <p>Insights lists the things that have sat still for too long and what they cost you. Wear them, retire them, or sell them and put the money back against the price.</p>
+      <ul class="idle show">
+        <li><span class="thing"><svg class="i" aria-hidden="true"><use href="#camera"/></svg></span><div class="name"><b>Film camera</b><span>$53.33/wear</span></div><em>Idle 118 days</em></li>
+        <li><span class="thing"><svg class="i" aria-hidden="true"><use href="#bag"/></svg></span><div class="name"><b>Weekend bag</b><span>$31.00/wear</span></div><em>Idle 74 days</em></li>
+        <li><span class="thing"><svg class="i" aria-hidden="true"><use href="#cup"/></svg></span><div class="name"><b>Pour-over set</b><span>$8.25/wear</span></div><em>Idle 52 days</em></li>
+      </ul>
+    </div>
+  </section>
 
-      <dt>How do I get my data out?</dt>
-      <dd>Settings → Library → Export CSV.</dd>
+  <section class="band">
+    <div class="wrap private">
+      <h2>Your list is nobody else's business</h2>
+      <p>There's no account and there are no ads. What you own, what it cost and your photos stay on your iPhone and in your own iCloud. Stuffy only collects anonymous counts of which features get used. <a href="/stuffy/pp">Read the privacy policy</a></p>
+    </div>
+  </section>
 
-      <dt>I'm not getting the daily reminder.</dt>
-      <dd>Turn it on in Settings → Reminders, and make sure notifications are allowed for Stuffy in the iOS Settings app.</dd>
-    </dl>
+  {% if page.pro_live %}
+  <section class="wrap pro" id="pro">
+    <h2>Free to use, with Pro for bigger collections</h2>
+    <table>
+      <thead><tr><td></td><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Items in use</th><td>15</td><td>Unlimited</td></tr>
+        <tr><th scope="row">Now, widget, wishlist, iCloud sync, export</th><td>Yes</td><td>Yes</td></tr>
+        <tr><th scope="row">Photo background removal</th><td>3 photos</td><td>Unlimited</td></tr>
+        <tr><th scope="row">Calendar, Years and custom value tiers</th><td>No</td><td>Yes</td></tr>
+        <tr><th scope="row">Price in the US</th><td>$0</td><td>$9.99 a year, or $19.99 once</td></tr>
+      </tbody>
+    </table>
+    <p class="fine">The yearly plan renews until you cancel. Retired and sold items don't count toward the 15, and everything you've added stays yours to edit and export.</p>
+  </section>
+  {% endif %}
 
-    <footer>
-      <span>&copy; <span id="year"></span> Hao Liu</span>
-      <a href="/stuffy/pp">Privacy Policy</a>
-      <a href="/">liuhao.im</a>
-    </footer>
-  </div>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <section class="wrap support" id="support">
+    <div class="text">
+      <h2>Support</h2>
+      <p>Found a bug or want a feature? Email <a href="mailto:liuhao1990@gmail.com?subject=Stuffy%20support">liuhao1990@gmail.com</a> with your iOS version and what you were doing, or find me on X at <a href="https://x.com/hao_ware">@hao_ware</a>.</p>
+    </div>
+    <div>
+      {% for item in page.faq %}<details><summary>{{ item.q }}</summary><p>{{ item.a }}</p></details>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>&copy; {{ site.time | date: "%Y" }} Hao Liu</span><a href="/stuffy/pp">Privacy</a><a href="{{ page.store }}" data-placement="footer">App Store</a><a href="/">liuhao.im</a></div></footer>
+
+<script>
+  const $ = id => document.getElementById(id), PRICE = 180;
+  // The app's default value tiers and their colours, light then dark.
+  const tiers = [
+    [1, 'Workhorse', '#D6EAE4', '#23594B', '#1B3A33', '#9FD3C5'], [3, 'Great value', '#E7EEE3', '#3F5A3D', '#243023', '#A9C7A3'],
+    [7, 'Solid', '#E5ECF3', '#3D5672', '#222C38', '#A3BAD6'], [15, 'Occasion', '#ECEAE5', '#55524C', '#2E2D2A', '#C9C5BC'],
+    [Infinity, 'Pricey', '#F6ECDA', '#7A531A', '#3A2F1C', '#E3BE80']];
+  const dark = matchMedia('(prefers-color-scheme: dark)');
+  let wears = 1;
+
+  function draw() {
+    const cost = PRICE / wears, span = Math.max(30, wears * 1.35);
+    $('cpw').textContent = cost >= 100 ? '$' + Math.round(cost) : '$' + cost.toFixed(2);
+    $('wears').textContent = wears === 1 ? '1 wear' : wears + ' wears';
+    const t = tiers.find(t => cost < t[0]), o = dark.matches ? 4 : 2;
+    $('tone').textContent = t[1];
+    $('tone').style.cssText = `--tb:${t[o]};--tf:${t[o + 1]}`;
+    const line = (from, to) => Array.from({ length: 61 }, (_, i) => {
+      const n = from + (to - from) * (i / 60) ** 2;
+      return `${i ? 'L' : 'M'}${((n - 1) / (span - 1) * 400).toFixed(1)} ${(114 - 110 / n).toFixed(1)}`;
+    }).join('');
+    $('rest').setAttribute('d', line(1, span));
+    $('done').setAttribute('d', line(1, wears));
+  }
+  const log = n => { wears += n; draw(); };
+  $('wear').onclick = () => log(1);
+  $('month').onclick = () => log(20);
+  dark.addEventListener('change', draw);
+  draw();
+
+  document.querySelectorAll('.slots button').forEach(b => b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'));
+  const decide = (text, good) => () => { $('note').textContent = text; $('note').classList.toggle('good', good); };
+  $('decline').onclick = decide('Declined. You just saved $240.', true);
+  $('buy').onclick = decide("Added to your items at $240 a wear. Better get it out in the rain.", false);
+</script>
 </body>
 </html>

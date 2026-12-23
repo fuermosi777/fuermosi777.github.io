@@ -23,6 +23,10 @@ To understand how features are used and improve the app, Stuffy uses [PostHog](h
 - **What is never sent:** Item names, brands, prices, purchase dates, notes, custom properties, category names, or photos. Session replay and screen recording are disabled.
 - **Ad attribution:** Stuffy uses Apple's AdServices framework (`AAAttribution`) once per install to check whether an install came from an Apple Search Ads campaign and may send aggregate campaign identifiers and country or region to PostHog. Stuffy does not show ads or track you across other apps or websites.
 
+## This website
+
+The Stuffy pages on liuhao.im count page views and clicks on the App Store link through PostHog. They use no cookies, and send no addresses, referrers or anything you type. If your browser sends Do Not Track or Global Privacy Control, nothing is sent.
+
 ## Notifications
 
 If you turn on the daily reminder, Stuffy asks for permission to send a local notification. It is scheduled on your device and involves no external service.
@@ -43,4 +47,4 @@ If this policy changes, the updated version will be posted on this page.
 
 Questions? Email [liuhao1990@gmail.com](mailto:liuhao1990@gmail.com).
 
-Effective Date: December 21, 2026.
+Effective Date: December 22, 2026.
