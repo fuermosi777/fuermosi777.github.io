@@ -1,0 +1,1140 @@
+---
+layout: null
+permalink: /
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haoware — Focused apps for Apple devices</title>
+  <meta name="description" content="Haoware is an independent Apple software studio by Hao Liu. Creators of Meny (macOS), Stuffy (iOS), and Leastimator (iOS).">
+  <link rel="canonical" href="https://liuhao.im/">
+
+  <!-- Open Graph & X Card -->
+  <meta property="og:site_name" content="Haoware">
+  <meta property="og:title" content="Haoware — Focused apps for Apple devices">
+  <meta property="og:description" content="Independent Apple software studio by Hao Liu. Crafting calm, focused tools for macOS and iOS: Meny, Stuffy, and Leastimator.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://liuhao.im/">
+  <meta property="og:image" content="https://liuhao.im/images/haoware/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@hao_ware">
+  <meta name="twitter:creator" content="@hao_ware">
+  <meta name="twitter:title" content="Haoware — Focused apps for Apple devices">
+  <meta name="twitter:description" content="Independent Apple software studio by Hao Liu. Meny (macOS), Stuffy (iOS), and Leastimator (iOS).">
+  <meta name="twitter:image" content="https://liuhao.im/images/haoware/og.png">
+
+  <!-- Icons -->
+  <link rel="icon" type="image/svg+xml" href="/images/haoware/mark.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/haoware/apple-touch-icon.png">
+  <meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151517" media="(prefers-color-scheme: dark)">
+
+  <!-- Structured Data for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Haoware",
+    "url": "https://liuhao.im/",
+    "logo": "https://liuhao.im/images/haoware/apple-touch-icon.png",
+    "description": "Independent Apple software studio by Hao Liu crafting focused tools for macOS and iOS.",
+    "founder": {
+      "@type": "Person",
+      "name": "Hao Liu",
+      "url": "https://liuhao.im/",
+      "sameAs": [
+        "https://x.com/hao_ware",
+        "https://github.com/fuermosi777"
+      ]
+    },
+    "sameAs": [
+      "https://x.com/hao_ware",
+      "https://github.com/fuermosi777"
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #F4F1EA;
+      --surface: #FAF8F4;
+      --band: #ECE8DF;
+      --ink: #18181B;
+      --ink-2: #52504A;
+      --quiet: #78746B;
+      --rule: #DED9CE;
+      --guide: rgba(24, 24, 27, 0.11);
+      --guide-strong: rgba(24, 24, 27, 0.22);
+      --seal: #E85D3F;
+      --seal-hover: #D04B2F;
+      --seal-soft: rgba(232, 93, 63, 0.10);
+      --btn-bg: #18181B;
+      --btn-fg: #F4F1EA;
+      --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.04), 0 12px 28px -18px rgba(24, 24, 27, 0.14);
+      --shadow-icon: 0 2px 6px rgba(24, 24, 27, 0.09), 0 0 0 1px rgba(24, 24, 27, 0.07);
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #151517;
+        --surface: #1C1C20;
+        --band: #1A1A1E;
+        --ink: #F4F1EA;
+        --ink-2: #B8B3A8;
+        --quiet: #837F77;
+        --rule: #2A2A2F;
+        --guide: rgba(244, 241, 234, 0.10);
+        --guide-strong: rgba(244, 241, 234, 0.22);
+        --seal: #EE6A4B;
+        --seal-hover: #F57C5F;
+        --seal-soft: rgba(238, 106, 75, 0.15);
+        --btn-bg: #F4F1EA;
+        --btn-fg: #151517;
+        --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25), 0 14px 32px -18px rgba(0, 0, 0, 0.55);
+        --shadow-icon: 0 3px 10px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.09);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.6 var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle edge registration ticks inspired by Haoware's Swiss drafting banner */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      top: 50%;
+      width: 14px;
+      height: 1px;
+      background: var(--guide-strong);
+      pointer-events: none;
+      z-index: 20;
+    }
+    body::before { left: 0; }
+    body::after { right: 0; }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--seal);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ---------------- Top Navigation ---------------- */
+    .topbar {
+      border-bottom: 1px solid var(--rule);
+      position: sticky;
+      top: 0;
+      background: color-mix(in srgb, var(--paper) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 30;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 64px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: block;
+      box-shadow: 0 0 0 1px var(--rule);
+      flex: none;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+
+    .nav a {
+      padding: 6px 0;
+      transition: color 0.16s ease;
+    }
+
+    .nav a:hover {
+      color: var(--ink);
+    }
+
+    .nav-x {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px !important;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--ink) !important;
+      background: var(--surface);
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .nav-x:hover {
+      border-color: var(--seal);
+      transform: translateY(-1px);
+    }
+
+    .nav-x svg {
+      width: 13px;
+      height: 13px;
+      fill: currentColor;
+    }
+
+    /* ---------------- Hero (Swiss Drafting Lockup) ---------------- */
+    .hero {
+      padding: 72px 0 84px;
+      position: relative;
+    }
+
+    .hero-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--quiet);
+      margin-bottom: 34px;
+    }
+
+    .seal-dot-sm {
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      background: var(--seal);
+      display: inline-block;
+      flex: none;
+    }
+
+    /* Architectural drafting stage echoing banner_1500x500.png */
+    .drafting-stage {
+      position: relative;
+      display: inline-block;
+      padding: 18px 28px 16px 0;
+      margin-bottom: 24px;
+    }
+
+    .drafting-stage::before {
+      /* Top cap-height hairline */
+      content: "";
+      position: absolute;
+      left: -24px;
+      right: -28px;
+      top: 18px;
+      height: 1px;
+      background: var(--guide);
+      pointer-events: none;
+    }
+
+    .drafting-stage::after {
+      /* Baseline hairline */
+      content: "";
+      position: absolute;
+      left: -24px;
+      right: -28px;
+      bottom: 16px;
+      height: 1px;
+      background: var(--guide);
+      pointer-events: none;
+    }
+
+    .guide-v {
+      position: absolute;
+      top: -12px;
+      bottom: -14px;
+      width: 1px;
+      background: var(--guide);
+      pointer-events: none;
+    }
+
+    .guide-v.left { left: 0; }
+    .guide-v.right { right: 24px; }
+    .guide-v.seal-edge { right: 0; }
+
+    .wordmark {
+      margin: 0;
+      font-size: clamp(56px, 9.5vw, 108px);
+      line-height: 0.94;
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 0.09em;
+    }
+
+    .wordmark-seal {
+      width: 0.195em;
+      height: 0.195em;
+      border-radius: 0.045em;
+      background: var(--seal);
+      display: inline-block;
+      margin-bottom: 0.06em;
+      flex: none;
+    }
+
+    .hero-tagline {
+      margin: 0 0 18px;
+      font-size: clamp(22px, 3vw, 30px);
+      line-height: 1.25;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .hero-lede {
+      margin: 0 0 34px;
+      max-width: 56ch;
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--ink-2);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 600;
+      transition: transform 0.15s ease, opacity 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.88;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--seal);
+    }
+
+    /* ---------------- Section Header ---------------- */
+    .section {
+      padding: 72px 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--quiet);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 32px);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+    }
+
+    .section-note {
+      font-size: 14px;
+      color: var(--quiet);
+      margin: 0;
+    }
+
+    /* ---------------- Featured Apps Grid ---------------- */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 20px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .app-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--guide-strong);
+    }
+
+    .app-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .app-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 15px;
+      display: block;
+      object-fit: cover;
+      box-shadow: var(--shadow-icon);
+      flex: none;
+    }
+
+    .app-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+    }
+
+    .app-index {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--quiet);
+    }
+
+    .platform-pill {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--band);
+      color: var(--ink-2);
+      border: 1px solid var(--rule);
+    }
+
+    .app-name {
+      margin: 0 0 8px;
+      font-size: 21px;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+
+    .app-name a:hover {
+      color: var(--seal);
+    }
+
+    .app-desc {
+      margin: 0 0 18px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--ink-2);
+      flex: 1;
+    }
+
+    .app-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 22px;
+    }
+
+    .app-tag {
+      font-size: 12px;
+      color: var(--quiet);
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+
+    .app-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .link-main {
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .link-main:hover {
+      color: var(--seal);
+    }
+
+    .link-sub {
+      color: var(--quiet);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .link-sub:hover {
+      color: var(--ink);
+    }
+
+    /* ---------------- Earlier Work & Craft Ledger ---------------- */
+    .archive-list {
+      border-top: 1px solid var(--rule);
+    }
+
+    .archive-row {
+      display: grid;
+      grid-template-columns: 44px 44px minmax(140px, 190px) 1fr auto;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 10px;
+      border-bottom: 1px solid var(--rule);
+      transition: background-color 0.15s ease;
+      border-radius: 10px;
+    }
+
+    .archive-row:hover {
+      background: var(--surface);
+    }
+
+    .archive-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--quiet);
+    }
+
+    .archive-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      object-fit: cover;
+      box-shadow: var(--shadow-icon);
+      display: block;
+    }
+
+    .archive-title {
+      font-weight: 600;
+      font-size: 15.5px;
+      letter-spacing: -0.01em;
+    }
+
+    .archive-desc {
+      font-size: 14.5px;
+      color: var(--ink-2);
+    }
+
+    .archive-kind {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--quiet);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .archive-arrow {
+      color: var(--seal);
+      font-family: var(--font-sans);
+      transition: transform 0.15s ease;
+    }
+
+    .archive-row:hover .archive-arrow {
+      transform: translateX(3px);
+    }
+
+    /* ---------------- About / Craft Band ---------------- */
+    .band {
+      background: var(--band);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 56px;
+      align-items: start;
+      padding: 76px 0;
+    }
+
+    .about-quote {
+      margin: 0 0 22px;
+      font-size: clamp(24px, 3vw, 33px);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+    }
+
+    .about-body p {
+      margin: 0 0 16px;
+      color: var(--ink-2);
+      font-size: 15.5px;
+      line-height: 1.7;
+      max-width: 50ch;
+    }
+
+    .about-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .seal-inline {
+      color: var(--seal);
+      font-weight: 600;
+    }
+
+    .principles {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    .principles li {
+      display: grid;
+      grid-template-columns: 36px 1fr;
+      gap: 14px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .principle-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--seal);
+      padding-top: 3px;
+      font-weight: 600;
+    }
+
+    .principles h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .principles p {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+
+    /* ---------------- Contact ---------------- */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 16px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+
+    a.contact-card:hover {
+      border-color: var(--seal);
+      transform: translateY(-2px);
+    }
+
+    .contact-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--quiet);
+    }
+
+    .contact-value {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .contact-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+
+    .support-list {
+      list-style: none;
+      margin: 4px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 14px;
+    }
+
+    .support-list a {
+      color: var(--ink);
+      font-weight: 500;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 1px;
+    }
+
+    .support-list a:hover {
+      color: var(--seal);
+      border-color: var(--seal);
+    }
+
+    .support-app {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--quiet);
+      margin-right: 6px;
+    }
+
+    /* ---------------- Footer ---------------- */
+    footer {
+      border-top: 1px solid var(--rule);
+      padding: 32px 0 44px;
+      font-size: 13.5px;
+      color: var(--quiet);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink-2);
+      font-weight: 500;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    /* ---------------- Responsive ---------------- */
+    @media (max-width: 900px) {
+      .apps-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+        padding: 56px 0;
+      }
+
+      .section-head {
+        flex-direction: column;
+        gap: 6px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .wrap {
+        padding: 0 20px;
+      }
+
+      body::before,
+      body::after {
+        display: none;
+      }
+
+      .nav a:not(.nav-x) {
+        display: none;
+      }
+
+      .hero {
+        padding: 48px 0 60px;
+      }
+
+      .drafting-stage {
+        padding: 14px 18px 12px 0;
+      }
+
+      .drafting-stage::before,
+      .drafting-stage::after {
+        left: -12px;
+        right: -12px;
+      }
+
+      .section {
+        padding: 52px 0;
+      }
+
+      .archive-row {
+        grid-template-columns: 36px 1fr auto;
+        gap: 12px;
+        padding: 16px 6px;
+      }
+
+      .archive-num {
+        display: none;
+      }
+
+      .archive-desc {
+        grid-column: 2 / 4;
+        margin-top: -6px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand-link" href="/" aria-label="Haoware home">
+        <svg class="brand-mark" viewBox="0 0 128 128" fill="none" aria-hidden="true">
+          <rect width="128" height="128" rx="26" fill="#F4F1EA"/>
+          <rect x="33" y="28" width="16" height="72" rx="3" fill="#18181B"/>
+          <rect x="79" y="28" width="16" height="72" rx="3" fill="#18181B"/>
+          <rect x="44" y="57" width="40" height="15" fill="#18181B"/>
+          <rect x="64" y="42" width="11" height="11" rx="2.5" fill="#E85D3F"/>
+        </svg>
+        <span>Haoware</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#apps">Apps</a>
+        <a href="#archive">Archive</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-x" href="https://x.com/hao_ware" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          <span>@hao_ware</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="wrap hero">
+      <div class="hero-meta">
+        <span class="seal-dot-sm" aria-hidden="true"></span>
+        <span>Independent Apple Studio &middot; By Hao Liu</span>
+      </div>
+
+      <div>
+        <div class="drafting-stage">
+          <span class="guide-v left" aria-hidden="true"></span>
+          <span class="guide-v right" aria-hidden="true"></span>
+          <span class="guide-v seal-edge" aria-hidden="true"></span>
+          <h1 class="wordmark">Haoware<span class="wordmark-seal" aria-hidden="true"></span></h1>
+        </div>
+      </div>
+
+      <p class="hero-tagline">Focused apps for Apple devices.</p>
+      <p class="hero-lede">Small, native software for macOS and iOS — built to be quiet, fast, and respectful of your attention and privacy.</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#apps">Explore Apps &darr;</a>
+        <a class="btn btn-secondary" href="https://x.com/hao_ware" target="_blank" rel="noopener">Follow updates on X</a>
+      </div>
+    </section>
+
+    <!-- Active Apps -->
+    <section class="wrap section" id="apps">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow"><span class="seal-dot-sm" aria-hidden="true"></span>Active Products</div>
+          <h2 class="section-title">Apps in active craft</h2>
+        </div>
+        <p class="section-note">Native iOS &amp; macOS &middot; Available on the App Store</p>
+      </div>
+
+      <div class="apps-grid">
+        <!-- 01 Meny -->
+        <article class="app-card">
+          <div class="app-card-top">
+            <a href="/meny/" aria-label="Meny">
+              <img class="app-icon" src="/images/meny/icon.png" alt="Meny app icon" width="60" height="60">
+            </a>
+            <div class="app-meta">
+              <span class="app-index">01</span>
+              <span class="platform-pill">macOS</span>
+            </div>
+          </div>
+          <h3 class="app-name"><a href="/meny/">Meny</a></h3>
+          <p class="app-desc">A Markdown scratchpad in your menu bar. Open from any app, write in plain <code>.md</code> files on your Mac, and get back to work.</p>
+          <div class="app-tags">
+            <span class="app-tag">Menu bar</span>
+            <span class="app-tag">Local .md files</span>
+            <span class="app-tag">6 themes</span>
+          </div>
+          <div class="app-links">
+            <a class="link-main" href="/meny/">Product page &rarr;</a>
+            <a class="link-sub" href="https://apps.apple.com/us/app/meny/id1671366999?mt=12" target="_blank" rel="noopener">Mac App Store &#8599;</a>
+          </div>
+        </article>
+
+        <!-- 02 Stuffy -->
+        <article class="app-card">
+          <div class="app-card-top">
+            <a href="/stuffy/" aria-label="Stuffy">
+              <img class="app-icon" src="/images/stuffy/icon.png" alt="Stuffy app icon" width="60" height="60">
+            </a>
+            <div class="app-meta">
+              <span class="app-index">02</span>
+              <span class="platform-pill">iOS</span>
+            </div>
+          </div>
+          <h3 class="app-name"><a href="/stuffy/">Stuffy</a></h3>
+          <p class="app-desc">Buy less, use more. See what the things you own cost each time you use them, and put impulse buys on a cooling-off wishlist hold.</p>
+          <div class="app-tags">
+            <span class="app-tag">Cost per wear</span>
+            <span class="app-tag">No-buy hold</span>
+            <span class="app-tag">iCloud sync</span>
+          </div>
+          <div class="app-links">
+            <a class="link-main" href="/stuffy/">Product page &rarr;</a>
+            <a class="link-sub" href="https://apps.apple.com/app/id6824162318" target="_blank" rel="noopener">App Store &#8599;</a>
+          </div>
+        </article>
+
+        <!-- 03 Leastimator -->
+        <article class="app-card">
+          <div class="app-card-top">
+            <a href="/leastimator/" aria-label="Leastimator">
+              <img class="app-icon" src="/images/leastimator/logo.webp" alt="Leastimator app icon" width="60" height="60">
+            </a>
+            <div class="app-meta">
+              <span class="app-index">03</span>
+              <span class="platform-pill">iOS</span>
+            </div>
+          </div>
+          <h3 class="app-name"><a href="/leastimator/">Leastimator</a></h3>
+          <p class="app-desc">Track your car lease mileage at a glance, simulate road trips, sync Tesla odometers, and avoid surprise turn-in fees.</p>
+          <div class="app-tags">
+            <span class="app-tag">Lease pace</span>
+            <span class="app-tag">Tesla sync</span>
+            <span class="app-tag">Trip planner</span>
+          </div>
+          <div class="app-links">
+            <a class="link-main" href="/leastimator/">Product page &rarr;</a>
+            <a class="link-sub" href="https://apps.apple.com/app/apple-store/id1228501014?pt=106374838&ct=web&mt=8" target="_blank" rel="noopener">App Store &#8599;</a>
+            <a class="link-sub" href="/leastimator/lease-mileage-calculator.html">Calculator</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Earlier Work & Craft -->
+    <section class="wrap section" id="archive">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow"><span class="seal-dot-sm" aria-hidden="true"></span>Earlier Work &amp; Craft</div>
+          <h2 class="section-title">Also made by Hao</h2>
+        </div>
+        <p class="section-note">Earlier software &amp; physical woodwork</p>
+      </div>
+
+      <div class="archive-list">
+        <a class="archive-row" href="/wordmark/">
+          <span class="archive-num">04</span>
+          <img class="archive-icon" src="/images/wordmark/logo.webp" alt="WordMark icon" width="36" height="36" loading="lazy">
+          <span class="archive-title">WordMark</span>
+          <span class="archive-desc">Markdown writing app for iOS &amp; macOS with publishing workflows</span>
+          <span class="archive-kind">iOS &amp; macOS <span class="archive-arrow">&rarr;</span></span>
+        </a>
+
+        <a class="archive-row" href="https://github.com/fuermosi777/trellis-doc" target="_blank" rel="noopener">
+          <span class="archive-num">05</span>
+          <img class="archive-icon" src="/images/trellis/logo.webp" alt="Trellis icon" width="36" height="36" loading="lazy">
+          <span class="archive-title">Trellis</span>
+          <span class="archive-desc">Personal finance and credit card rewards tracking on iOS</span>
+          <span class="archive-kind">iOS <span class="archive-arrow">&#8599;</span></span>
+        </a>
+
+        <a class="archive-row" href="https://www.etsy.com/shop/Polygoon" target="_blank" rel="noopener">
+          <span class="archive-num">06</span>
+          <img class="archive-icon" src="/images/polygoon/logo.webp" alt="Polygoon icon" width="36" height="36" loading="lazy">
+          <span class="archive-title">Polygoon</span>
+          <span class="archive-desc">Handmade wooden objects crafted in the shop, sold on Etsy</span>
+          <span class="archive-kind">Woodwork <span class="archive-arrow">&#8599;</span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- About / Philosophy -->
+    <div class="band" id="about">
+      <section class="wrap about-grid">
+        <div class="about-body">
+          <div class="section-eyebrow"><span class="seal-dot-sm" aria-hidden="true"></span>Studio Note</div>
+          <h2 class="about-quote">Software shaped with the same patience as a wooden hand tool.</h2>
+          <p>Hi, I&rsquo;m Hao Liu &mdash; coder and woodworker. <strong>Haoware</strong> is my one-person software studio. The name pairs my name (and <span class="seal-inline">好</span>, meaning <em>good</em>) with handcrafted everyday software.</p>
+          <p>Each app starts from an annoyance I wanted solved cleanly on my own Mac or iPhone &mdash; then gets trimmed down until only the useful parts remain.</p>
+        </div>
+
+        <ol class="principles">
+          <li>
+            <span class="principle-num">01</span>
+            <div>
+              <h3>Native &amp; unhurried</h3>
+              <p>Designed to feel at home on Apple platforms: fast to open, legible at a glance, and calm when you&rsquo;re focused.</p>
+            </div>
+          </li>
+          <li>
+            <span class="principle-num">02</span>
+            <div>
+              <h3>Private &amp; local-first</h3>
+              <p>Plain Markdown files, your own iCloud sync, and on-device tools. No account walls or noisy feeds.</p>
+            </div>
+          </li>
+          <li>
+            <span class="principle-num">03</span>
+            <div>
+              <h3>Direct from the maker</h3>
+              <p>Honest pricing, steady updates, and support answered directly by the person writing the code.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </div>
+
+    <!-- Contact -->
+    <section class="wrap section" id="contact">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow"><span class="seal-dot-sm" aria-hidden="true"></span>Contact</div>
+          <h2 class="section-title">Say hello or report a bug</h2>
+        </div>
+        <p class="section-note">Always happy to hear from users and fellow makers</p>
+      </div>
+
+      <div class="contact-grid">
+        <a class="contact-card" href="https://x.com/hao_ware" target="_blank" rel="noopener">
+          <span class="contact-label">X / Build in Public</span>
+          <span class="contact-value">@hao_ware &#8599;</span>
+          <p class="contact-desc">Release notes, design iterations, indie numbers, and quick DMs.</p>
+        </a>
+
+        <a class="contact-card" href="https://github.com/fuermosi777" target="_blank" rel="noopener">
+          <span class="contact-label">GitHub</span>
+          <span class="contact-value">@fuermosi777 &#8599;</span>
+          <p class="contact-desc">Open-source utilities, editor plugins, and public feedback trackers.</p>
+        </a>
+
+        <div class="contact-card">
+          <span class="contact-label">App Support</span>
+          <span class="contact-value">Direct channels</span>
+          <ul class="support-list">
+            <li><span class="support-app">Stuffy</span><a href="mailto:stuffy@liuhao.im">stuffy@liuhao.im</a></li>
+            <li><span class="support-app">Leastimator</span><a href="mailto:leastimator@liuhao.im">leastimator@liuhao.im</a></li>
+            <li><span class="support-app">Meny</span><a href="https://github.com/fuermosi777/meny-feedback/issues" target="_blank" rel="noopener">GitHub Issues &#8599;</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="seal-dot-sm" aria-hidden="true"></span>
+        <span>&copy; {{ site.time | date: "%Y" }} Haoware &middot; Hao Liu</span>
+      </div>
+      <div class="footer-links">
+        <a href="/meny/pp">Meny Privacy</a>
+        <a href="/stuffy/pp">Stuffy Privacy</a>
+        <a href="/leastimator/pp">Leastimator Privacy</a>
+        <a href="https://x.com/hao_ware" target="_blank" rel="noopener">X</a>
+        <a href="https://github.com/fuermosi777" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

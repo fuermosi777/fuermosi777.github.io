@@ -1,9 +1,9 @@
-title: Hao
+title: Haoware
 description: > # this means to ignore newlines until "baseurl:"
-   Coder, woodworker.
+   Focused apps for Apple devices.
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "http://liuhao.im" # the base hostname & protocol for your site
-intro: "Coder, woodworker."
+url: "https://liuhao.im" # the base hostname & protocol for your site
+intro: "Focused apps for Apple devices."
 
 # Build settings
 highlighter: rouge

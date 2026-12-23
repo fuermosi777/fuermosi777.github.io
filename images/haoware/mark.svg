@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <rect width="128" height="128" rx="28" fill="#F4F1EA"/>
+  <!-- Bold architectural H matching Haoware seal avatar -->
+  <rect x="33" y="28" width="16" height="72" rx="3" fill="#18181B"/>
+  <rect x="79" y="28" width="16" height="72" rx="3" fill="#18181B"/>
+  <rect x="44" y="57" width="40" height="15" fill="#18181B"/>
+  <!-- Signature vermilion seal dot -->
+  <rect x="64" y="42" width="11" height="11" rx="2.5" fill="#E85D3F"/>
+</svg>
