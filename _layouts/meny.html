@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang }}">
+<head>
+<meta charset="utf-8">
+<title>{{ page.title }}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{ page.description }}">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://liuhao.im{{ page.permalink }}">
+<meta property="og:image" content="https://liuhao.im/images/meny/og-{{ page.img }}.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://liuhao.im{{ page.permalink }}">
+<link rel="alternate" hreflang="en" href="https://liuhao.im/meny/">
+<link rel="alternate" hreflang="zh-Hans" href="https://liuhao.im/meny/zh/">
+<link rel="icon" type="image/png" href="/images/meny/icon.png">
+<link rel="apple-touch-icon" href="/images/meny/icon.png">
+<style>
+  :root { color-scheme: light dark; --bg: #fff; --band: #f3f4f6; --ink: #1b1f26; --ink2: #565d68; --line: #dfe2e7; --accent: #0a6cd6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16181c; --band: #1e2126; --ink: #eceef2; --ink2: #a7adb8; --line: #333841; --accent: #6db3ff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Segoe UI", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
+  a { color: var(--accent); }
+  h1, h2, h3, p, ul { margin: 0; }
+  h1 { font-size: clamp(36px, 5vw, 54px); line-height: 1.1; letter-spacing: -.025em; text-wrap: balance; }
+  h2 { font-size: clamp(25px, 3vw, 32px); line-height: 1.2; letter-spacing: -.018em; text-wrap: balance; }
+  h3 { font-size: 17px; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+  header.wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 18px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; color: inherit; text-decoration: none; }
+  .brand img { width: 34px; height: 34px; }
+  nav { display: flex; gap: 20px; font-size: 15px; }
+  nav a, footer a { color: var(--ink2); text-decoration: none; }
+  nav a:hover, footer a:hover { color: var(--ink); text-decoration: underline; }
+
+  .row { display: grid; grid-template-columns: 1fr 380px; gap: 72px; align-items: center; padding-block: 72px; }
+  .hero { padding-block: 36px 88px; }
+  .row > div > p { color: var(--ink2); margin-top: 16px; max-width: 32em; }
+  .hero > div > p:first-of-type { font-size: 19px; margin-top: 20px; }
+  .get { display: inline-block; margin-top: 28px; padding: 13px 22px; border-radius: 11px; background: var(--ink); color: var(--bg); font-weight: 600; text-decoration: none; }
+  .get:hover { opacity: .86; }
+  .row > div > p.small { font-size: 15px; margin-top: 12px; }
+  .window { display: block; width: 100%; height: auto; border-radius: 13.4px; box-shadow: 0 0 0 1px rgba(0,0,0,.12), 0 18px 44px rgba(0,0,0,.18); }
+  /* A shorter window: what is below is empty. */
+  .short { aspect-ratio: 760 / 640; object-fit: cover; object-position: top; }
+  .film { margin: 0; }
+  .film button { display: block; margin: 14px auto 0; padding: 4px 10px; border: 0; background: none; font: inherit; font-size: 14px; color: var(--ink2); cursor: pointer; }
+  .film button:hover { color: var(--ink); text-decoration: underline; }
+  .band { background: var(--band); }
+  .band .row { grid-template-columns: 380px 1fr; }
+  kbd { font: inherit; font-size: .9em; padding: 1px 6px; border: 1px solid var(--line); border-radius: 5px; background: var(--bg); color: var(--ink); white-space: nowrap; }
+
+  .themes { padding-block: 72px; }
+  .themes p { color: var(--ink2); margin-top: 12px; }
+  .strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 32px; }
+  .strip img { border-radius: 5.3px; box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
+
+  .price { padding-block: 72px; }
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 28px; }
+  .plans ul { padding: 0; list-style: none; margin-top: 10px; color: var(--ink2); }
+  .plans li { padding: 7px 0; border-top: 1px solid var(--line); }
+  .price > p { color: var(--ink2); margin-top: 28px; max-width: 44em; }
+  footer.wrap { display: flex; flex-wrap: wrap; gap: 8px 20px; padding-block: 28px 44px; font-size: 15px; color: var(--ink2); }
+
+  @media (max-width: 820px) {
+    .row, .band .row { grid-template-columns: 1fr; gap: 36px; padding-block: 52px; }
+    .hero { padding-block: 20px 56px; }
+    .row > :not(.text) { max-width: 360px; width: 100%; margin-inline: auto; }
+    .band .text { order: -1; }
+    .strip { grid-template-columns: repeat(3, 1fr); }
+    .strip img { border-radius: 3.9px; }
+  }
+  @media (max-width: 560px) { .plans { grid-template-columns: 1fr; gap: 32px; } nav { gap: 14px; } }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="{{ page.permalink }}"><img src="/images/meny/icon.png" alt="" width="34" height="34">Meny</a>
+  <nav>
+    <a href="{{ page.other_url }}" lang="{{ page.other_lang }}">{{ page.other_name }}</a>
+    <a href="/meny/pp">{{ page.privacy }}</a>
+    <a href="https://github.com/fuermosi777/meny-feedback/issues">{{ page.support }}</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap row hero">
+    <div class="text">
+      <h1>{{ page.headline }}</h1>
+      <p>{{ page.lede }}</p>
+      <a class="get" href="{{ page.store }}">{{ page.get }}</a>
+      <p class="small">{{ page.needs }}</p>
+    </div>
+    <figure class="film">
+      <video class="window" width="840" height="1136" poster="/images/meny/demo-{{ page.img }}.jpg" autoplay muted loop playsinline aria-label="{{ page.film }}">
+        <source src="/images/meny/demo-{{ page.img }}.mp4" type="video/mp4">
+      </video>
+      <button type="button" data-play="{{ page.play }}" data-pause="{{ page.pause }}" hidden>{{ page.pause }}</button>
+    </figure>
+  </section>
+
+  <div class="band"><section class="wrap row">
+    <img class="window short" src="/images/meny/search-{{ page.img }}.webp" alt="{{ page.notes_alt }}" width="760" height="1028" loading="lazy">
+    <div class="text"><h2>{{ page.notes_title }}</h2>{% for p in page.notes %}<p>{{ p }}</p>{% endfor %}</div>
+  </section></div>
+
+  <section class="wrap row">
+    <div class="text"><h2>{{ page.folders_title }}</h2>{% for p in page.folders %}<p>{{ p }}</p>{% endfor %}</div>
+    <img class="window short" src="/images/meny/foldernew-{{ page.img }}.webp" alt="{{ page.folders_alt }}" width="760" height="1028" loading="lazy">
+  </section>
+
+  <div class="band"><section class="wrap themes">
+    <h2>{{ page.themes_title }}</h2>
+    <p>{{ page.themes }}</p>
+    <div class="strip">
+      {% for t in page.theme_names %}<img class="window" src="/images/meny/{{ t[0] }}-{{ page.img }}.webp" alt="{{ t[1] }}" width="520" height="704" loading="lazy">
+      {% endfor %}
+    </div>
+  </section></div>
+
+  <section class="wrap price">
+    <h2>{{ page.price_title }}</h2>
+    <div class="plans">
+      <div><h3>{{ page.free_name }}</h3><ul>{% for i in page.free %}<li>{{ i }}</li>{% endfor %}</ul></div>
+      <div><h3>{{ page.pro_name }}</h3><ul>{% for i in page.pro %}<li>{{ i }}</li>{% endfor %}</ul></div>
+    </div>
+    <p>{{ page.price }}</p>
+    <a class="get" href="{{ page.store }}">{{ page.get }}</a>
+  </section>
+</main>
+
+<footer class="wrap">
+  <a href="https://liuhao.im/">Hao Liu</a>
+  <a href="https://x.com/{{ page.x }}">X</a>
+  <a href="/meny/pp">{{ page.privacy }}</a>
+  <a href="https://github.com/fuermosi777/meny-feedback/issues">{{ page.support }}</a>
+</footer>
+<script>
+  const video = document.querySelector('video'), button = document.querySelector('.film button');
+  const label = () => { button.textContent = video.paused ? button.dataset.play : button.dataset.pause; };
+  button.hidden = false;
+  button.onclick = () => { video.paused ? video.play() : video.pause(); };
+  video.onplay = video.onpause = label;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { video.removeAttribute('autoplay'); video.pause(); }
+  label();
+</script>
+</body>
+</html>
