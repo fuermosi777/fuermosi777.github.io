@@ -45,6 +45,6 @@ If this policy changes, the updated version will be posted on this page.
 
 ## Contact
 
-Questions? Email [liuhao1990@gmail.com](mailto:liuhao1990@gmail.com).
+Questions? Email [stuffy@liuhao.im](mailto:stuffy@liuhao.im).
 
 Effective Date: December 22, 2026.
