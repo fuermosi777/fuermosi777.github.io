@@ -6,7 +6,7 @@ permalink: /
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Haoware — Focused apps for Apple devices</title>
   <meta name="description" content="Haoware is an independent Apple software studio by Hao Liu. Creators of Meny (macOS), Stuffy (iOS), and Leastimator (iOS).">
   <link rel="canonical" href="https://liuhao.im/">
@@ -103,7 +103,10 @@ permalink: /
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
 
     body {
       margin: 0;
@@ -113,7 +116,12 @@ permalink: /
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       position: relative;
-      overflow-x: hidden;
+      overflow-x: clip;
+    }
+
+    section[id],
+    div[id] {
+      scroll-margin-top: 76px;
     }
 
     /* Subtle edge registration ticks inspired by Haoware's Swiss drafting banner */
@@ -134,6 +142,7 @@ permalink: /
     a {
       color: inherit;
       text-decoration: none;
+      touch-action: manipulation;
     }
 
     :focus-visible {
@@ -145,7 +154,8 @@ permalink: /
     .wrap {
       max-width: 1060px;
       margin: 0 auto;
-      padding: 0 28px;
+      padding-left: max(28px, env(safe-area-inset-left));
+      padding-right: max(28px, env(safe-area-inset-right));
     }
 
     /* ---------------- Top Navigation ---------------- */
@@ -216,9 +226,25 @@ permalink: /
       transition: border-color 0.16s ease, transform 0.16s ease;
     }
 
-    .nav-x:hover {
-      border-color: var(--seal);
-      transform: translateY(-1px);
+    @media (hover: hover) {
+      .nav-x:hover {
+        border-color: var(--seal);
+        transform: translateY(-1px);
+      }
+      .app-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--guide-strong);
+      }
+      .archive-row:hover {
+        background: var(--surface);
+      }
+      .archive-row:hover .archive-arrow {
+        transform: translateX(3px);
+      }
+      a.contact-card:hover {
+        border-color: var(--seal);
+        transform: translateY(-2px);
+      }
     }
 
     .nav-x svg {
@@ -229,7 +255,7 @@ permalink: /
 
     /* ---------------- Hero (Swiss Drafting Lockup) ---------------- */
     .hero {
-      padding: 72px 0 84px;
+      padding-block: 72px 84px;
       position: relative;
     }
 
@@ -381,7 +407,7 @@ permalink: /
 
     /* ---------------- Section Header ---------------- */
     .section {
-      padding: 72px 0;
+      padding-block: 72px;
       border-top: 1px solid var(--rule);
     }
 
@@ -435,11 +461,6 @@ permalink: /
       flex-direction: column;
       box-shadow: var(--shadow-card);
       transition: transform 0.18s ease, border-color 0.18s ease;
-    }
-
-    .app-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--guide-strong);
     }
 
     .app-card-top {
@@ -570,10 +591,6 @@ permalink: /
       border-radius: 10px;
     }
 
-    .archive-row:hover {
-      background: var(--surface);
-    }
-
     .archive-num {
       font-family: var(--font-mono);
       font-size: 12px;
@@ -616,10 +633,6 @@ permalink: /
       transition: transform 0.15s ease;
     }
 
-    .archive-row:hover .archive-arrow {
-      transform: translateX(3px);
-    }
-
     /* ---------------- About / Craft Band ---------------- */
     .band {
       background: var(--band);
@@ -632,7 +645,7 @@ permalink: /
       grid-template-columns: 1.05fr 0.95fr;
       gap: 56px;
       align-items: start;
-      padding: 76px 0;
+      padding-block: 76px;
     }
 
     .about-quote {
@@ -714,11 +727,6 @@ permalink: /
       transition: border-color 0.16s ease, transform 0.16s ease;
     }
 
-    a.contact-card:hover {
-      border-color: var(--seal);
-      transform: translateY(-2px);
-    }
-
     .contact-label {
       font-family: var(--font-mono);
       font-size: 11.5px;
@@ -772,7 +780,7 @@ permalink: /
     /* ---------------- Footer ---------------- */
     footer {
       border-top: 1px solid var(--rule);
-      padding: 32px 0 44px;
+      padding: 32px 0 max(44px, calc(24px + env(safe-area-inset-bottom)));
       font-size: 13.5px;
       color: var(--quiet);
     }
@@ -813,7 +821,7 @@ permalink: /
       .about-grid {
         grid-template-columns: 1fr;
         gap: 36px;
-        padding: 56px 0;
+        padding-block: 56px;
       }
 
       .section-head {
@@ -824,7 +832,13 @@ permalink: /
 
     @media (max-width: 680px) {
       .wrap {
-        padding: 0 20px;
+        padding-left: max(18px, env(safe-area-inset-left));
+        padding-right: max(18px, env(safe-area-inset-right));
+      }
+
+      section[id],
+      div[id] {
+        scroll-margin-top: 66px;
       }
 
       body::before,
@@ -832,41 +846,282 @@ permalink: /
         display: none;
       }
 
-      .nav a:not(.nav-x) {
+      .topbar-inner {
+        min-height: 56px;
+        gap: 12px;
+      }
+
+      .brand-mark {
+        width: 28px;
+        height: 28px;
+      }
+
+      .nav {
+        gap: 14px;
+      }
+
+      .nav a[href="#archive"],
+      .nav a[href="#about"] {
         display: none;
       }
 
+      .nav a[href="#apps"],
+      .nav a[href="#contact"] {
+        font-size: 13.5px;
+        padding: 10px 2px;
+      }
+
+      .nav-x {
+        padding: 6px 10px !important;
+        font-size: 12px;
+      }
+
       .hero {
-        padding: 48px 0 60px;
+        padding-block: 36px 48px;
+      }
+
+      .hero-meta {
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        margin-bottom: 24px;
+        line-height: 1.45;
+        flex-wrap: wrap;
       }
 
       .drafting-stage {
-        padding: 14px 18px 12px 0;
+        padding: 12px 16px 12px 0;
+        margin-bottom: 18px;
+        max-width: 100%;
       }
 
-      .drafting-stage::before,
+      .drafting-stage::before {
+        top: 12px;
+        left: -10px;
+        right: -10px;
+      }
+
       .drafting-stage::after {
-        left: -12px;
-        right: -12px;
+        bottom: 12px;
+        left: -10px;
+        right: -10px;
+      }
+
+      .guide-v {
+        top: -8px;
+        bottom: -8px;
+      }
+
+      .guide-v.right {
+        right: 14px;
+      }
+
+      .wordmark {
+        font-size: clamp(44px, 13.5vw, 62px);
+      }
+
+      .hero-tagline {
+        font-size: clamp(19px, 5.4vw, 24px);
+        margin-bottom: 12px;
+      }
+
+      .hero-lede {
+        font-size: 15.5px;
+        line-height: 1.6;
+        margin-bottom: 26px;
+      }
+
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .btn {
+        justify-content: center;
+        min-height: 46px;
+        padding: 0 14px;
+        font-size: 14px;
+        text-align: center;
       }
 
       .section {
-        padding: 52px 0;
+        padding-block: 44px;
+      }
+
+      .section-head {
+        margin-bottom: 24px;
+      }
+
+      .section-title {
+        font-size: clamp(22px, 6.2vw, 28px);
+      }
+
+      .apps-grid {
+        gap: 16px;
+      }
+
+      .app-card {
+        padding: 20px;
+        border-radius: 18px;
+      }
+
+      .app-card-top {
+        margin-bottom: 16px;
+      }
+
+      .app-icon {
+        width: 54px;
+        height: 54px;
+        border-radius: 13px;
+      }
+
+      .app-name {
+        font-size: 19px;
+      }
+
+      .app-desc {
+        font-size: 14.5px;
+        margin-bottom: 14px;
+      }
+
+      .app-tags {
+        margin-bottom: 16px;
+      }
+
+      .app-links {
+        gap: 8px 16px;
+        padding-top: 12px;
+      }
+
+      .app-links a {
+        min-height: 38px;
+        padding: 6px 0;
       }
 
       .archive-row {
-        grid-template-columns: 36px 1fr auto;
-        gap: 12px;
-        padding: 16px 6px;
+        grid-template-columns: 40px minmax(0, 1fr) auto;
+        grid-template-rows: auto auto;
+        align-items: start;
+        column-gap: 12px;
+        row-gap: 4px;
+        padding: 16px 4px;
       }
 
       .archive-num {
         display: none;
       }
 
+      .archive-icon {
+        grid-column: 1;
+        grid-row: 1 / 3;
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        margin-top: 2px;
+      }
+
+      .archive-title {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: center;
+      }
+
+      .archive-kind {
+        grid-column: 3;
+        grid-row: 1;
+        align-self: center;
+        font-size: 11.5px;
+      }
+
       .archive-desc {
         grid-column: 2 / 4;
-        margin-top: -6px;
+        grid-row: 2;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .about-grid {
+        padding-block: 44px;
+        gap: 28px;
+      }
+
+      .about-quote {
+        font-size: clamp(22px, 6.2vw, 28px);
+        margin-bottom: 16px;
+      }
+
+      .about-body p {
+        font-size: 15px;
+      }
+
+      .principles li {
+        grid-template-columns: 28px 1fr;
+        gap: 12px;
+        padding: 15px 0;
+      }
+
+      .contact-grid {
+        gap: 14px;
+      }
+
+      .contact-card {
+        padding: 18px 20px;
+        border-radius: 15px;
+      }
+
+      .support-list {
+        gap: 4px;
+      }
+
+      .support-list li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 38px;
+        border-top: 1px solid var(--rule);
+        padding-top: 4px;
+      }
+
+      .support-list li:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+
+      .support-app {
+        margin-right: 0;
+      }
+
+      footer {
+        padding: 28px 0 max(36px, calc(20px + env(safe-area-inset-bottom)));
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .footer-links {
+        gap: 8px 16px;
+      }
+
+      .footer-links a {
+        padding: 4px 0;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .nav a[href="#contact"] {
+        display: none;
+      }
+
+      .hero-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .wordmark {
+        font-size: clamp(38px, 13vw, 48px);
       }
     }
   </style>
