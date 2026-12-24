@@ -8,13 +8,13 @@ permalink: /
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Haoware — Focused apps for Apple devices</title>
-  <meta name="description" content="Haoware is an independent Apple software studio by Hao Liu. Creators of Meny (macOS), Stuffy (iOS), and Leastimator (iOS).">
+  <meta name="description" content="Haoware is an independent Apple software studio by Hao Liu. Creators of Trellis (iOS &amp; macOS), Meny (macOS), Stuffy (iOS), and Leastimator (iOS).">
   <link rel="canonical" href="https://liuhao.im/">
 
   <!-- Open Graph & X Card -->
   <meta property="og:site_name" content="Haoware">
   <meta property="og:title" content="Haoware — Focused apps for Apple devices">
-  <meta property="og:description" content="Independent Apple software studio by Hao Liu. Crafting calm, focused tools for macOS and iOS: Meny, Stuffy, and Leastimator.">
+  <meta property="og:description" content="Independent Apple software studio by Hao Liu. Crafting calm, focused tools for macOS and iOS: Trellis, Meny, Stuffy, and Leastimator.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://liuhao.im/">
   <meta property="og:image" content="https://liuhao.im/images/haoware/og.png">
@@ -24,7 +24,7 @@ permalink: /
   <meta name="twitter:site" content="@hao_ware">
   <meta name="twitter:creator" content="@hao_ware">
   <meta name="twitter:title" content="Haoware — Focused apps for Apple devices">
-  <meta name="twitter:description" content="Independent Apple software studio by Hao Liu. Meny (macOS), Stuffy (iOS), and Leastimator (iOS).">
+  <meta name="twitter:description" content="Independent Apple software studio by Hao Liu. Trellis (iOS &amp; macOS), Meny (macOS), Stuffy (iOS), and Leastimator (iOS).">
   <meta name="twitter:image" content="https://liuhao.im/images/haoware/og.png">
 
   <!-- Icons -->
@@ -448,7 +448,7 @@ permalink: /
     /* ---------------- Featured Apps Grid ---------------- */
     .apps-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 22px;
     }
 
@@ -1191,14 +1191,40 @@ permalink: /
       </div>
 
       <div class="apps-grid">
-        <!-- 01 Meny -->
+        <!-- 01 Trellis (iOS & macOS) -->
+        <article class="app-card">
+          <div class="app-card-top">
+            <a href="https://apps.apple.com/us/app/trellis-personal-finance-app/id6473568946" target="_blank" rel="noopener" aria-label="Trellis">
+              <img class="app-icon" src="/images/trellis/logo.webp" alt="Trellis app icon" width="60" height="60">
+            </a>
+            <div class="app-meta">
+              <span class="app-index">01</span>
+              <span class="platform-pill">iOS &amp; macOS</span>
+            </div>
+          </div>
+          <h3 class="app-name"><a href="https://apps.apple.com/us/app/trellis-personal-finance-app/id6473568946" target="_blank" rel="noopener">Trellis</a></h3>
+          <p class="app-desc">Private personal finance and investment tracking across iPhone and Mac. Follow net worth, cash flow, XIRR, and portfolio rebalancing &mdash; synced via iCloud with no bank logins.</p>
+          <div class="app-tags">
+            <span class="app-tag">No bank login</span>
+            <span class="app-tag">Net worth &amp; XIRR</span>
+            <span class="app-tag">Rebalance</span>
+            <span class="app-tag">iCloud sync</span>
+          </div>
+          <div class="app-links">
+            <a class="link-main" href="https://apps.apple.com/us/app/trellis-personal-finance-app/id6473568946" target="_blank" rel="noopener">iOS App Store &#8599;</a>
+            <a class="link-main" href="https://apps.apple.com/us/app/trellis-desktop/id6802199430?mt=12" target="_blank" rel="noopener">Mac App Store &#8599;</a>
+            <a class="link-sub" href="https://github.com/fuermosi777/trellis-doc" target="_blank" rel="noopener">Docs &#8599;</a>
+          </div>
+        </article>
+
+        <!-- 02 Meny -->
         <article class="app-card">
           <div class="app-card-top">
             <a href="/meny/" aria-label="Meny">
               <img class="app-icon" src="/images/meny/icon.png" alt="Meny app icon" width="60" height="60">
             </a>
             <div class="app-meta">
-              <span class="app-index">01</span>
+              <span class="app-index">02</span>
               <span class="platform-pill">macOS</span>
             </div>
           </div>
@@ -1215,14 +1241,14 @@ permalink: /
           </div>
         </article>
 
-        <!-- 02 Stuffy -->
+        <!-- 03 Stuffy -->
         <article class="app-card">
           <div class="app-card-top">
             <a href="/stuffy/" aria-label="Stuffy">
               <img class="app-icon" src="/images/stuffy/icon.png" alt="Stuffy app icon" width="60" height="60">
             </a>
             <div class="app-meta">
-              <span class="app-index">02</span>
+              <span class="app-index">03</span>
               <span class="platform-pill">iOS</span>
             </div>
           </div>
@@ -1239,14 +1265,14 @@ permalink: /
           </div>
         </article>
 
-        <!-- 03 Leastimator -->
+        <!-- 04 Leastimator -->
         <article class="app-card">
           <div class="app-card-top">
             <a href="/leastimator/" aria-label="Leastimator">
               <img class="app-icon" src="/images/leastimator/logo.webp" alt="Leastimator app icon" width="60" height="60">
             </a>
             <div class="app-meta">
-              <span class="app-index">03</span>
+              <span class="app-index">04</span>
               <span class="platform-pill">iOS</span>
             </div>
           </div>
@@ -1278,19 +1304,11 @@ permalink: /
 
       <div class="archive-list">
         <a class="archive-row" href="/wordmark/">
-          <span class="archive-num">04</span>
+          <span class="archive-num">05</span>
           <img class="archive-icon" src="/images/wordmark/logo.webp" alt="WordMark icon" width="36" height="36" loading="lazy">
           <span class="archive-title">WordMark</span>
           <span class="archive-desc">Markdown writing app for iOS &amp; macOS with publishing workflows</span>
           <span class="archive-kind">iOS &amp; macOS <span class="archive-arrow">&rarr;</span></span>
-        </a>
-
-        <a class="archive-row" href="https://github.com/fuermosi777/trellis-doc" target="_blank" rel="noopener">
-          <span class="archive-num">05</span>
-          <img class="archive-icon" src="/images/trellis/logo.webp" alt="Trellis icon" width="36" height="36" loading="lazy">
-          <span class="archive-title">Trellis</span>
-          <span class="archive-desc">Personal finance and credit card rewards tracking on iOS</span>
-          <span class="archive-kind">iOS <span class="archive-arrow">&#8599;</span></span>
         </a>
 
         <a class="archive-row" href="https://www.etsy.com/shop/Polygoon" target="_blank" rel="noopener">
@@ -1366,9 +1384,10 @@ permalink: /
           <span class="contact-label">App Support</span>
           <span class="contact-value">Direct channels</span>
           <ul class="support-list">
+            <li><span class="support-app">Trellis</span><a href="https://github.com/fuermosi777/trellis-feedback/issues" target="_blank" rel="noopener">GitHub Issues &#8599;</a></li>
+            <li><span class="support-app">Meny</span><a href="https://github.com/fuermosi777/meny-feedback/issues" target="_blank" rel="noopener">GitHub Issues &#8599;</a></li>
             <li><span class="support-app">Stuffy</span><a href="mailto:stuffy@liuhao.im">stuffy@liuhao.im</a></li>
             <li><span class="support-app">Leastimator</span><a href="mailto:leastimator@liuhao.im">leastimator@liuhao.im</a></li>
-            <li><span class="support-app">Meny</span><a href="https://github.com/fuermosi777/meny-feedback/issues" target="_blank" rel="noopener">GitHub Issues &#8599;</a></li>
           </ul>
         </div>
       </div>
@@ -1382,6 +1401,7 @@ permalink: /
         <span>&copy; {{ site.time | date: "%Y" }} Haoware &middot; Hao Liu</span>
       </div>
       <div class="footer-links">
+        <a href="https://github.com/fuermosi777/trellis-doc/wiki/Privacy-Policy" target="_blank" rel="noopener">Trellis Privacy</a>
         <a href="/meny/pp">Meny Privacy</a>
         <a href="/stuffy/pp">Stuffy Privacy</a>
         <a href="/leastimator/pp">Leastimator Privacy</a>
