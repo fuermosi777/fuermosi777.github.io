@@ -5,6 +5,8 @@ title: Digu Privacy Policy
 
 # Digu privacy policy
 
+[中文](/digu/privacy-zh)
+
 Digu is a voice keyboard that works with a speech service you choose. We don't run a server for it, and we don't receive your recordings, your text or your API key.
 
 ## What Digu sends, and to whom
